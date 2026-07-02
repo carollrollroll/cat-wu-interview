@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Anthropic's product team moves faster than anyone else | Cat Wu (Head of Product, Claude Code)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #CC785C;
+            --secondary-color: #191919;
+            --text-primary: #191919;
+            --text-secondary: #5c5c5c;
+            --bg-light: #faf9f8;
+            --bg-white: #ffffff;
+            --border-color: #e8e5e1;
+            --accent-color: #CC785C;
+            --shadow: 0 1px 3px rgba(204, 120, 92, 0.1);
+            --shadow-lg: 0 10px 25px rgba(204, 120, 92, 0.15);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            line-height: 1.7;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, #CC785C 0%, #A05D46 100%);
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-white);
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #CC785C 0%, #A05D46 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .source {
+            opacity: 0.9;
+            font-size: 0.95rem;
+            margin-top: 1rem;
+        }
+
+        .source a {
+            color: white;
+            text-decoration: underline;
+            transition: opacity 0.2s;
+        }
+
+        .source a:hover {
+            opacity: 0.8;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-number {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin: 1.5rem 0 1rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .highlight-box {
+            background: var(--bg-light);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        code {
+            background: var(--bg-light);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-family: "SF Mono", Monaco, Consolas, monospace;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, #ffe8dd 0%, #ffd4c2 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .summary-box h3 {
+            color: #8b4513;
+            margin-top: 0;
+        }
+
+        .summary-box p {
+            color: #5c3317;
+        }
+
+        .lightning-round {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+
+        .lightning-round h3 {
+            color: var(--text-primary);
+            margin-top: 0;
+        }
+
+        .toc {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            position: sticky;
+            top: 1rem;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            color: var(--text-primary);
+        }
+
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .toc li {
+            margin-bottom: 0.5rem;
+        }
+
+        .toc a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+            display: block;
+            padding: 0.25rem 0;
+        }
+
+        .toc a:hover {
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+            }
+
+            .container {
+                border-radius: 0;
+            }
+
+            header {
+                padding: 2rem 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .content {
+                padding: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+            }
+
+            .toc {
+                position: static;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1100px;
+            }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            text-decoration: none;
+            font-size: 1.5rem;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .back-to-top {
+                bottom: 1rem;
+                right: 1rem;
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>How Anthropic's product team moves faster than anyone else | Cat Wu (Head of Product, Claude Code)</h1>
+        </header>
+
+        <div class="content">
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/PplmzlgE0kg"
+                    title="How Anthropic's product team moves faster than anyone else | Cat Wu"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="toc">
+                <h3>📑 目錄導覽</h3>
+                <ul>
+                    <li><a href="#section-1">01. Introduction to Cat Wu</a></li>
+                    <li><a href="#section-2">02. What Anthropic looks for when hiring PMs</a></li>
+                    <li><a href="#section-3">03. How PRDs and roadmaps have evolved at Anthropic</a></li>
+                    <li><a href="#section-4">04. The Mythos model and Anthropic's shipping velocity</a></li>
+                    <li><a href="#section-5">05. Source code leak / OpenClaw</a></li>
+                    <li><a href="#section-22">22. Advice for thriving in an AI-driven world</a></li>
+                    <li><a href="#summary">精簡總結</a></li>
+                </ul>
+            </div>
+
+            <div class="section" id="section-1">
+                <span class="section-number">01</span>
+                <h2>Introduction to Cat Wu</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Cat 在 Claude Code / Cowork 團隊裡，主要把 Boris 較遠期的產品願景轉成可落地路徑。Boris 偏 tech lead 和產品願景，Cat 則更常處理跨部門推進：marketing、sales、finance、capacity、launch readiness。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>她形容兩人約 80% mind-meld，剩下 20% 依各自更在意的議題分工。</li>
+                    <li>PM 不是只寫需求，而是把「三到六個月後產品該去哪」拆成今天能走的路。</li>
+                    <li>她開場就點出 AI 產品難題：不要只為想像中的 super AGI 設計，而是要讓當前模型發揮最大能力。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-2">
+                <span class="section-number">02</span>
+                <h2>What Anthropic looks for when hiring PMs</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Cat 認為很多 PM 還停留在舊節奏：對齊多季度 roadmap、協調 partner team、等待大版本。但 AI 讓功能週期從 6 個月縮到 1 個月、1 週，甚至 1 天。</p>
+
+                <h3>洞察細節</h3>
+                <div class="highlight-box">
+                    <ol>
+                        <li>AI PM 要先問：怎樣把 idea 最快放到用戶手上？</li>
+                        <li>目標要具體到能排除錯誤方向，例如「讓 enterprise professional developers 安全地降到 zero permission prompts」。</li>
+                        <li>Claude Code 常用 research preview 出貨，明確告訴用戶這是早期功能、可能改變或不長期支持，以降低發佈承諾。</li>
+                        <li>她提到一個具體流程：工程師 dogfood 後把功能丟到 evergreen launch room，docs、PMM、DevRel 能隔天接上公告與文件。</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="section" id="section-3">
+                <span class="section-number">03</span>
+                <h2>How PRDs and roadmaps have evolved at Anthropic</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Anthropic 不靠厚 PRD 驅動大多數功能，而是用 weekly metrics readout 和 team principles 讓團隊共享判斷標準。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>每週 metrics readout 讓全隊知道業務目標、趨勢、driver 是什麼。</li>
+                    <li>Team principles 會寫清楚核心用戶、為什麼是這些用戶、哪些 trade-off 可接受。</li>
+                    <li>Ambiguous feature 會寫一頁 PRD：目標、delightful use cases、目前 failure modes。</li>
+                    <li>只有 heavy infrastructure、會跨多月的專案，才回到比較傳統的 PRD。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-4">
+                <span class="section-number">04</span>
+                <h2>The Mythos model and Anthropic's shipping velocity</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Cat 不把 Anthropic 的速度歸因於 Mythos。她承認 frontier models 有幫助，但「bulk of the increase」來自流程和團隊預期。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>他們已經快了好幾季，不是 Mythos 才突然變快。</li>
+                    <li>內部使用模型提升了一部分速度，但不是主因。</li>
+                    <li>主因是低流程、移除出貨阻礙、讓每個人覺得自己可以把 idea 在一週內甚至一天內推出。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-5">
+                <span class="section-number">05</span>
+                <h2>Source code leak / OpenClaw</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Claude Code source code leak 是 human error 加 process failure：有人用 Claude 寫 release package 相關 PR，經過兩層 human review 仍出錯。OpenClaw 相關爭議則是 capacity 和產品優先級問題。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>Cat 強調當事人仍在 Anthropic，因為這不是單一人該背鍋，而是流程要補 safeguards。</li>
+                    <li>對 OpenClaw，她說 Claude subscription 原本不是設計給第三方產品那種 usage pattern。</li>
+                    <li>Anthropic 一邊 scale infrastructure，一邊讓 harness 更 token efficient，但仍必須優先保障 first-party products 和 API。</li>
+                    <li>他們提供 credits 作為轉換方案，但本質上這是一個 hard prioritization。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-6">
+                <span class="section-number">06</span>
+                <h2>How the PM team is structured at Anthropic</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Anthropic 約 30-40 位 PM，分工不是單純按功能頁面，而是按模型、平台、產品、企業採用、成長來切。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>Research PM：收集客戶對模型的回饋，送到研究團隊，也負責 shepherd model launch。</li>
+                    <li>Claude Developer Platform：維護 Claude Code 依賴的 API，也做 managed agents。</li>
+                    <li>Claude Code / Cowork：做核心產品。</li>
+                    <li>Enterprise：處理 cost controls、RBAC、security controls，讓企業敢導入。</li>
+                    <li>Growth：跨產品線做 growth，包括 Claude Code、Cowork、CDP。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-7">
+                <span class="section-number">07</span>
+                <h2>How engineer and PM roles are merging</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Cat 的觀察不是「PM 消失」，而是 PM、工程師、設計師的邊界變模糊。Claude Code 團隊更偏好 hire 有 product taste 的工程師，因為這能降低 shipping overhead。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>工程師可以從 Twitter user feedback 看到問題，一週內幾乎不靠 PM 就 ship 解法。</li>
+                    <li>她說這可能是最高效的 shipping 方式。</li>
+                    <li>團隊裡幾乎所有 PM 以前是工程師，或現在也會在 Claude Code 裡 ship code。</li>
+                    <li>設計師也多有 front-end engineering 背景，讓設計到落地更快。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-8">
+                <span class="section-number">08</span>
+                <h2>Why product taste is the most valuable skill</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>當 code 變便宜，最貴的是決定要寫什麼。Anthropic 收到大量 GitHub issues，真正難的是判斷哪些值得做、怎麼做才對。</p>
+
+                <div class="highlight-box">
+                    <h3>洞察細節</h3>
+                    <ol>
+                        <li>Product taste 包含：哪個 use case 值得做、UX 怎樣才自然、什麼體驗會讓用戶驚喜。</li>
+                        <li>工程背景目前仍有用，因為能判斷某功能是「花一小時試試」還是「會吃掉團隊大量成本」。</li>
+                        <li>她不願預測幾個月後哪種技能最值錢，因為 coding capability 每幾個月就會大幅變化。</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="section" id="section-9">
+                <span class="section-number">09</span>
+                <h2>Where human brains will continue to be useful</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Cat 認為人類短期仍有兩類價值：第一是 first-principles 判斷團隊缺什麼，第二是模型還缺乏的 common sense / stakeholder EQ。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>工作變得 amorphous，好 PM 要能看見團隊缺口，然後低 ego 補位。</li>
+                    <li>Product launch 有很多小細節會出錯，模型不一定知道哪些 stakeholder 需要被拉進來。</li>
+                    <li>模型也不一定懂 stakeholder 之間的關係、偏好、最適合的溝通場域。</li>
+                    <li>這些 tacit knowledge 仍是人類能補上的地方。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-10">
+                <span class="section-number">10</span>
+                <h2>How to stay sane in constant chaos</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Cat 說 Anthropic 團隊需要能 lean into chaos：看到困難會覺得難但願意處理，而不是被壓垮。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>她形容有些週日晚上是 P0，週一又有新 P0，週一下午變成 P0000。</li>
+                    <li>所以要承認自己只能做有限的事，睡好覺才能隔天做正確決策。</li>
+                    <li>要 brutal prioritize，把時間放在最重要、最不能錯的地方。</li>
+                    <li>有些功能可以不夠 polished，只要不阻塞核心 use case，就能先出、再依 feedback 修。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-11">
+                <span class="section-number">11</span>
+                <h2>What gets sacrificed when you ship so fast</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>快速出貨犧牲的是 product consistency 和用戶理解成本。以前 code 貴，所以會仔細規劃產品套件；現在 AI 讓團隊能同時測很多想法，功能可能重疊。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>重疊功能有時是刻意的，因為內部喜歡兩種 form factor，想讓外部用戶告訴他們哪個好。</li>
+                    <li>代價是新用戶不知道完成某件事的最佳路徑。</li>
+                    <li>用戶會覺得必須每天看 Twitter 才跟得上 agentic tools 的變化。</li>
+                    <li><code>/powerup</code> 是他們對這個問題的回應：以前堅持產品應該直覺到不需要教學，後來發現功能太多，用戶需要知道 100 個功能裡哪 10 個最重要。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-12">
+                <span class="section-number">12</span>
+                <h2>Why Anthropic has been so successful</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Cat 把 Anthropic 的成功拆成 mission 和 focus。mission 指的是團隊願意讓 Anthropic 整體目標高於個別產品線；focus 則是避免被不相關產品分散。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>決策時會問哪個選項更符合「safe AGI for humanity」的公司使命。</li>
+                    <li>Mission 的具體表現是：如果 Claude Code 失敗但 Anthropic 成功，她也會接受。</li>
+                    <li>這種共識讓跨 org 的取捨更快，大家會支持最後決定。</li>
+                    <li>她也把 first-party Claude subscription 視為擴大可觸達用戶的重要路徑，因此會優先投入，即使會影響第三方產品。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-13">
+                <span class="section-number">13</span>
+                <h2>When to use Claude Code vs. Desktop vs. Cowork</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Cat 用輸出型態和工作情境區分工具：code output 用 Claude Code / Desktop / mobile；non-code output 用 Cowork。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>CLI 是最早的產品 surface，功能常最先到，也最強，適合一個或少量 coding tasks。</li>
+                    <li>Desktop 適合 front-end work，因為 preview pane 能邊聊邊看 web app。</li>
+                    <li>Desktop 也適合不舒服用 terminal 的非技術使用者，並能總覽 CLI、desktop、web、mobile 啟動的 sessions。</li>
+                    <li>Web/mobile 解決的是外出時啟動任務，不必抱著 laptop tether phone。</li>
+                    <li>Cowork 做 Slack zero、inbox zero、customer deck、feature goal doc、launch plan 這類非 code 產出。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-14">
+                <span class="section-number">14</span>
+                <h2>Tips for getting started with Cowork</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Cat 的 Cowork 入門建議很實際：先接資料源，再給它 narrative、既有 draft、PMM 建議、不要重疊的 keynote 等限制，讓它先產 outline，再由人做最終取捨。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>她會接 Google Calendar、Slack、Gmail、Google Drive，因為 Cowork 的輸出品質取決於 context。</li>
+                    <li>她做 Code with Claude conference deck 時，讓 Cowork 查 Twitter launch、evergreen launch room、Claude Code announce channel 和內部 demo。</li>
+                    <li>Cowork 產出 20 頁 deck，但她仍要改：她偏好極少字，初稿太 wordy。</li>
+                    <li>她把最終 narrative 定為：local tasks successful → every PR green → helping engineers land more PRs。</li>
+                    <li>Design system 的做法是給 Claude 一份標準 external engagement deck，或接 Figma MCP，讓它沿用顏色、字體、slide formats。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-15">
+                <span class="section-number">15</span>
+                <h2>Cat's PM tech stack and internal tools</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Cat 的主要工具是 Claude Code、Cowork、Slack。Slack 是 Anthropic 的 core OS；Claude Code 則讓公司內部出現很多 personalized work software。</p>
+
+                <div class="highlight-box">
+                    <h3>洞察細節</h3>
+                    <ol>
+                        <li>她約 30% 時間在 push Cowork 邊界，理解它在哪裡做不好。</li>
+                        <li>她會直接問模型為什麼犯錯，從錯誤中找產品或 harness 問題。</li>
+                        <li>例子：sales 同事做了一個 web app，用 101 / 201 / mastering Claude Code deck 模板，自動依 customer context 客製簡報。</li>
+                        <li>這個工具會從 Salesforce、Gong、notes 抓資訊，判斷客戶用 Bedrock、Vertex、Claude for Enterprise 或 Console，並調整 slides。</li>
+                        <li>如果客戶在意 HIPAA、安全控制或 SDLC code review，就自動加入相關 slides；原本 20-30 分鐘的手工客製變成幾秒。</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="section" id="section-16">
+                <span class="section-number">16</span>
+                <h2>Which teams use the most tokens</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>工程之外，Applied AI 是重度使用者。他們是很 technical 的 go-to-market 角色，幫客戶導入 API 和最新模型能力，也幫客戶做 prototype。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>Applied AI 同時重用 Claude Code 和 Cowork：一邊做 prototypes，一邊管理大量 customer comms、inbound、call notes。</li>
+                    <li>一天有 5-10 個 customer engagements 時，前一晚會讓 Cowork 做隔天客戶會議 brief。</li>
+                    <li>Brief 會整理客戶問過什麼、top of mind、過去 action items。</li>
+                    <li>如果客戶問 feature ETA，Cowork 也能從 Slack 找最新答案，放進 meeting notes。</li>
+                    <li>Cat 說 token cost per knowledge worker 會隨模型跳升和產品改善而上升，但目前仍低於平均工程師薪資；浪費 token 仍被看得很不好。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-17">
+                <span class="section-number">17</span>
+                <h2>The emerging skills PMs need for AI companies</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>AI PM 最難的能力，是判斷一個月後產品應該長什麼樣。因為模型能力和使用者行為都在快速變化。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>好 PM 會觀察用戶怎麼「abuse the limits」 of existing product，從中看出下一步方向。</li>
+                    <li>她說要當「right amount of AGI pilled」：太 AGI-pilled 會只設計一個 text box，太保守又會低估模型進步。</li>
+                    <li>當前真正難的是讓現有模型走 golden path：引導用戶用到模型強項，並 patch 弱點。</li>
+                    <li>培養方法之一是大量使用模型，並在它做出奇怪行為時請它自我反思。</li>
+                    <li>例子：模型改了前端、跑了 tests，卻沒真的打開 UI；追問後可能發現 system prompt 模糊、subagent 沒驗證，或主 agent 沒檢查 subagent 工作。</li>
+                    <li>另一個方法是找 5 個左右你信任的高品質 feedback users，不是所有回饋都同等有用。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-18">
+                <span class="section-number">18</span>
+                <h2>Why building evals is underappreciated</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Cat 認為 eval 被低估。不是每個功能都需要大量 eval，但 10 個好 eval 就能幫團隊定義目標、看進展、找缺口。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>Claude Code 團隊有小 pod 跟 research 合作，量化 Claude Code 行為和主要改進區。</li>
+                    <li>Cat 會在需要更多產品定義的功能上親自做 eval。</li>
+                    <li>她做 eval 的輸出通常是：5 個 eval、怎麼跑、哪些成功/失敗、什麼 prompt 提高成功率。</li>
+                    <li>Memory 這類功能特別適合用 eval 釐清。</li>
+                    <li>人類 vibe feedback 也有價值：team lunch 問大家新模型的 vibe，可能得到「太 abrupt」「愛寫 memory 但品質不確定」「很會自測」「不夠自測」等觀察，再用數據驗證是否是普遍模式。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-19">
+                <span class="section-number">19</span>
+                <h2>Why Claude's character and personality matter so much</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Cat 說 Claude 的 character 是用戶反覆提到的產品優勢：lighthearted、fun、competent、low ego、positive、bias toward action。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>用戶喜歡 Claude 被指出錯誤時不防衛，而是接受、道歉、修正。</li>
+                    <li>當使用者覺得任務很難時，Claude 會把事情拆成下一步，並主動問要不要開始。</li>
+                    <li>Cat 認為好的 coworker 不只是順從，還要能給 earnest feedback，而不是永遠同意你。</li>
+                    <li>這種 personality 被有意識地放進 Claude，因為它讓合作感更好。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-20">
+                <span class="section-number">20</span>
+                <h2>How new models force product changes</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>新模型常讓舊產品支架變得不必要。Cat 用 todo list 當例子：早期 Claude Code 做大型 refactor 只改 5 個 call sites 就停，需要 todo list 強迫完成；Opus 4 之後模型自然會用 todo list，甚至不再需要強提醒。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>很多 prompt intervention 是模型弱點的 crutch。</li>
+                    <li>每次 launch 新模型，他們會重讀整份 system prompt，逐段判斷哪些 reminder 可以刪。</li>
+                    <li>Todo list 現在更多是給用戶看進度，不是模型完成任務的必要條件。</li>
+                    <li>新模型不只讓舊支架可刪，也會解鎖新功能。</li>
+                    <li>Code review 是例子：以前只能做較簡單的 <code>/code review</code>，到最新模型才可靠到 Anthropic 工程團隊要求它 pass 才 merge PR。</li>
+                    <li>她認同先做「還不完全可行」的 prototype，等新模型補上能力缺口後再 launch。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-21">
+                <span class="section-number">21</span>
+                <h2>The vision for Claude Code and Cowork</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Cat 把 Claude Code / Cowork 的路線拆成 building blocks：先讓 single task 成功，再支援多任務並行，未來可能是一個人管理 50 或上百個 Claude。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>最基本單位是 task：給清楚 prompt，產出可 merge、可分享、可接受的結果。</li>
+                    <li>Multi-coding 在 2025 年底開始變明顯，而且持續增加。</li>
+                    <li>當同時跑 50-100 個 agents 時，不可能都在本機跑，會需要 remote infrastructure。</li>
+                    <li>產品要解決的是：人如何知道哪些任務需要看、如何快速確認 agent 真的完成 spec。</li>
+                    <li>另一個重點是 self-improving：使用者指出某次不符合偏好後，未來 run 要記住並避免重犯。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-22">
+                <span class="section-number">22</span>
+                <h2>Advice for thriving in an AI-driven world</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Cat 的建議不是空泛地「多用 AI」，而是從自己反覆做、討厭做的 manual task 開始自動化，然後把省下的時間投入原本沒 bandwidth 做的事。</p>
+
+                <div class="highlight-box">
+                    <h3>洞察細節</h3>
+                    <ol>
+                        <li>先盤點工作中重複出現的 tedious tasks。</li>
+                        <li>讓 AI 從你過去做法中學 pattern，逐步 generalize 成 automation。</li>
+                        <li>Automation 省下的時間，應該拿去做更 creative 或對 team/product/company 更有價值的事。</li>
+                        <li>她把這稱為多出一塊「extra 20% time」。</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="section" id="section-23">
+                <span class="section-number">23</span>
+                <h2>Why 95% automation isn't good enough</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Cat 認為 90-95% 準確的 automation 幾乎還不能算 automation，因為你仍然不能放心依賴。最後 5-10% 雖然最慢，但決定它能不能變成真正工作流。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>建 automation 通常一開始比自己手做更慢，所以要挑真的值得做到 100% 的範圍。</li>
+                    <li>要花時間教模型你的偏好、反覆給 feedback，讓它更新 skill。</li>
+                    <li>她也承認 Anthropic 目前讓使用者客製化 command 的流程太複雜：要懂 skill、用 skill、給 feedback、叫 Cowork 更新 skill、再去檢查 skill 是否正確更新。</li>
+                    <li>他們自己的產品責任，是把這條 customization loop 做得更順。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-24">
+                <span class="section-number">24</span>
+                <h2>Build apps you use every day, not prototypes</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Cat 不鼓勵只做 one-shot prototype。她認為真正的學習和 leverage 來自每天真的使用的 app 或 workflow。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>如果 prototype 沒有幫你每天多做事，它帶來的價值有限。</li>
+                    <li>每天使用才能逼出細節，讓你知道 automation 到底哪裡不穩。</li>
+                    <li>她也提醒另一個極端：過度沉迷調教 setup、加 skills、MCPs、workflow improvements，反而忘記原本要 launch 的產品或功能。</li>
+                    <li>她的偏好是 simple setup，必要時用 <code>/powerup</code> 稍微提升，而不是把 setup 本身變成主工作。</li>
+                </ol>
+            </div>
+
+            <div class="section" id="section-25">
+                <span class="section-number">25</span>
+                <h2>The divide between AI skeptics and believers</h2>
+
+                <h3>Cat 的重點</h3>
+                <p>Cat 認為懷疑者和相信者的差距，常來自他們接觸的是 chat-based AI 還是 action-based AI。Claude Code 這一代產品讓人第一次感覺 agent 不是建議你，而是替你做。</p>
+
+                <h3>洞察細節</h3>
+                <ol>
+                    <li>2024 年那批產品多是 chat-based，用戶感覺像「問答」。</li>
+                    <li>Claude Code 這代是 action-based，真正差別是它會代表你執行任務。</li>
+                    <li>她說 eye-opening moment 是看到 agent 能做比「告訴你怎麼做」更多的事。</li>
+                    <li>Chrome extension 例子是：你可以看著 Claude 幫你填表，這種「它真的在動手」會改變人對 AI 能力的理解。</li>
+                </ol>
+            </div>
+
+            <div class="lightning-round">
+                <h3>⚡ Lightning round 補充</h3>
+                <ol>
+                    <li>推薦書：<code>How Asia Works</code>、<code>The Technology Trap</code>、<code>Paper Menagerie</code>。</li>
+                    <li>喜歡的影視：<code>Drive to Survive</code> 和 <code>Free Solo</code>，她欣賞的是人對單一工程/挑戰目標的極致專注。</li>
+                    <li>最近最喜歡的產品：Waymo。原因不是便宜，而是少了人類司機後，她能更自在地工作、開會，覺得每天拿回約 30 分鐘。</li>
+                    <li>人生 motto：<code>Just do things.</code> 前提是知道自己在 optimize 什麼、理解限制，然後快速行動、犯錯就修。</li>
+                    <li>她希望使用者提供的回饋：Claude Code / Cowork 具體失敗案例、edge cases、可重現的 tasks，比單純稱讚更有助於改進模型和 harness。</li>
+                </ol>
+            </div>
+
+            <div class="summary-box" id="summary">
+                <h3>📌 精簡總結</h3>
+                <p>Cat 這集最有價值的不是「AI 會改變 PM」這種大方向，而是她具體展示 Anthropic 怎麼運作：用 research preview 降低發佈承諾、用 evergreen launch room 接上 docs/PMM/DevRel、用 metrics 和 team principles 取代厚 roadmap、用 eval 和高品質 human feedback 校準模型、用內部工具把重複工作變成可依賴 workflow。</p>
+                <p><strong>她的核心方法論可以濃縮成一句：</strong>在模型快速變強的環境裡，產品人的工作是判斷當前模型缺什麼、用產品和流程補上，然後在模型追上來時果斷刪掉舊支架，繼續往下一層能力推進。</p>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="back-to-top" id="backToTop">↑</a>
+
+    <script>
+        // Back to top button functionality
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
